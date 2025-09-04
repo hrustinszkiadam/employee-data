@@ -22,6 +22,7 @@ addEmployeeForm
 		event.preventDefault();
 		addEmployeeForm.classList.add('d-none');
 		addEmployeeBtn.style.display = 'inline-block';
+		addEmployeeForm.reset();
 	});
 
 addEmployeeForm.addEventListener('submit', async (event) => {
@@ -38,9 +39,16 @@ addEmployeeForm.addEventListener('submit', async (event) => {
 
 	const data: NewEmployee = {
 		employeeName: employeeName.value,
-		joinDate: joinDateInput.valueAsDate!,
+		joinDate: new Date(joinDateInput.value),
 		jobTitle: jobTitle.value || undefined,
 	};
+
+	if (data.joinDate > new Date()) {
+		alert('Join date cannot be in the future.');
+		joinDateInput.value = '';
+		joinDateInput.focus();
+		return;
+	}
 
 	try {
 		await addEmployee(data);
