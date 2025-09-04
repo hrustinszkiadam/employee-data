@@ -1,6 +1,5 @@
-import { addEmployee } from './api.service';
 import type { NewEmployee } from './employee';
-import { loadEmployees } from './table.service';
+import { addEmployeeToTable, loadEmployees } from './table.service';
 
 loadEmployees();
 
@@ -49,14 +48,14 @@ addEmployeeForm.addEventListener('submit', async (event) => {
 		joinDateInput.focus();
 		return;
 	}
+	const success = await addEmployeeToTable(data);
 
-	try {
-		await addEmployee(data);
-		addEmployeeForm.reset();
-		await loadEmployees();
-	} catch (error) {
-		console.error('Error adding employee:', error);
+	if (!success) {
+		alert('Failed to add employee. Please try again.');
+		return;
 	}
+
+	addEmployeeForm.reset();
 	addEmployeeForm.classList.add('d-none');
 	addEmployeeBtn.style.display = 'inline-block';
 });

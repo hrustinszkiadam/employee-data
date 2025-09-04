@@ -1,5 +1,5 @@
-import { fetchEmployees, removeEmployee } from './api.service';
-import type { Employee } from './employee';
+import { addEmployee, fetchEmployees, removeEmployee } from './api.service';
+import type { Employee, NewEmployee } from './employee';
 
 export const loadEmployees = async (): Promise<void> => {
 	const employees: Employee[] = await fetchEmployees();
@@ -14,6 +14,31 @@ export const loadEmployees = async (): Promise<void> => {
 		const row = generateTableRow(employee);
 		tableBody.appendChild(row);
 	});
+};
+
+export const addEmployeeToTable = async (
+	employee: NewEmployee
+): Promise<boolean> => {
+	const tableBody = document.getElementById(
+		'employee-table-body'
+	) as HTMLTableSectionElement;
+
+	const row = generateTableRow({
+		id: Number.MAX_SAFE_INTEGER,
+		...employee,
+	});
+	tableBody.appendChild(row);
+
+	try {
+		const data = await addEmployee(employee);
+		row.querySelector('.employee-id')!.textContent = data.id.toString();
+	} catch (error) {
+		console.error('Error adding employee:', error);
+		tableBody.removeChild(row);
+		return false;
+	}
+
+	return true;
 };
 
 const generateTableRow = (employee: Employee): HTMLTableRowElement => {
