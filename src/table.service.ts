@@ -7,6 +7,9 @@ export const loadEmployees = async (): Promise<void> => {
 		'employee-table-body'
 	) as HTMLTableSectionElement;
 
+	while (tableBody.firstChild) {
+		tableBody.removeChild(tableBody.firstChild);
+	}
 	employees.forEach((employee) => {
 		const row = generateTableRow(employee);
 		tableBody.appendChild(row);
